@@ -1,0 +1,29 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · My Daily Tracker</title><link rel="stylesheet" href="/login.css"><script defer src="/login.js"></script></head>
+<body><main>
+<aside><img src="/logo.svg" alt="My Daily Tracker">
+<h2>One day at a time.</h2><p>Plan your day and celebrate the small wins.</p>
+<div class="preview" aria-hidden="true"><strong>My day</strong><small>2 of 3 done</small><div class="bar"></div>
+<div><i>✓</i><s>Morning walk</s></div><div><i>✓</i><s>Plan the week</s></div><div><i></i>Read 20 pages</div></div>
+</aside>
+<section><form>
+<img class="mobile" src="/logo.svg" alt="My Daily Tracker">
+<h1>Welcome back</h1><p id="intro">Sign in to My Daily Tracker.</p>
+<label for="username">Username</label>
+<div class="field"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg><input id="username" autocomplete="username" placeholder="Enter your username" maxlength="32" required></div>
+<label for="password">Password</label>
+<div class="field"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg><input type="password" id="password" autocomplete="current-password" placeholder="Enter your password" minlength="8" maxlength="128" required>
+<button id="eye" type="button" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12Q12-4 22 12Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="slash" d="M3 3L21 21"/></svg></button></div>
+<div id="confirmation" hidden>
+<label for="confirmPassword">Confirm password</label>
+<div class="field"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+<input type="password" id="confirmPassword" autocomplete="new-password" placeholder="Retype your password" maxlength="128" aria-describedby="message" required disabled></div>
+</div>
+<div id="message" role="alert"></div>
+<button id="submit">Sign in</button>
+<div class="divider">or</div>
+<div id="googleBox"><button type="button" id="fallback"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#4285f4" d="M12 12h9q0 5-3 7"/><path stroke="#34a853" d="M18 19A9 9 0 0 1 4 16"/><path stroke="#fbbc05" d="M4 16a9 9 0 0 1 0-8"/><path stroke="#ea4335" d="M4 8a9 9 0 0 1 14-3"/></svg>Continue with Google</button></div>
+<footer><span id="prompt">New here?</span> <button type="button" id="mode">Create account</button></footer>
+</form></section></main></body></html>
+

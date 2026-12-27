@@ -1,0 +1,92 @@
+﻿*{box-sizing:border-box}
+body{margin:0;background:#fafafc;color:#232338;font:14px "Segoe UI",sans-serif;--purple:#6749d8;--line:#e4e4ee}
+.wrap{width:min(1220px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+.row,button,nav,.filter,.search,.title,small,#today{display:flex;align-items:center;gap:10px}
+header .row{height:76px;gap:18px}
+.brand{width:143px;height:auto}
+svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
+.avatar,.tick{display:grid;place-items:center}
+.avatar{background:#e9e3ff;color:#593da9;border-radius:50%;width:37px;height:37px;font-weight:700;font-size:12px}
+.search,.filter{margin-left:auto;border:1px solid var(--line);padding:0 14px;height:39px;border-radius:10px;color:#67667b;background:white}
+.search{background:#f8f8fb}
+input,textarea,select,button{font:inherit;color:inherit;background:transparent;border:none}
+.search input{width:200px;outline:none}
+.search:focus-within{outline:2px solid var(--purple)}
+button,select{cursor:pointer}
+button,.filter{font-weight:600;color:#606076}
+button{padding:9px;border-radius:9px;justify-content:center;gap:7px}
+button:hover,.filter:hover{background:#ebe9fa;color:var(--purple)}
+button[hidden]{display:none}
+.hero{margin:30px 0 18px;padding:30px 38px;height:194px;background:#eeeaff url(/hills.svg) right center/auto 100% no-repeat;border-radius:21px}
+#today{color:#6755af;font-size:14px;font-weight:600}
+h1{font-size:41px;letter-spacing:-1.6px;margin:5px 0 20px;line-height:1.2}
+.progress,progress{width:min(290px,100%)}
+.progress{display:flex;justify-content:space-between;font-size:13px;font-weight:500;color:#504b68}
+.progress b{color:#6142c4}
+progress{appearance:none;border:0;height:8px;display:block;margin-top:10px}
+progress::-webkit-progress-bar{background:#dcd6f6;border-radius:6px}
+progress::-webkit-progress-value{background:var(--purple);border-radius:6px}
+nav{gap:5px;margin:22px 0}
+nav button,.primary{padding:11px 16px}
+.selected{background:#ede9ff;color:#603fcc}
+.primary{color:white;background:var(--purple);margin-left:8px}
+.primary:hover{color:white;background:#5336c1}
+.filter{position:relative;padding:0 10px;gap:4px}
+#tasks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:start}
+.lane{background:#f0f1f6;padding:12px 14px;border-radius:17px;min-width:0}
+.lane:nth-child(2){background:#f1effa}
+.lane:nth-child(3){background:#edf5f2}
+.lane.over{outline:2px dashed #8063e4}
+.lane>.row{padding:0 3px 7px}
+.row button:last-child{margin-left:auto}
+i{width:10px;height:10px;border-radius:50%;background:#8391ac}
+.lane:nth-child(2) i{background:#8e6aea}
+.lane:nth-child(3) i{background:#37b58a}
+h2{font-size:16px;letter-spacing:-.3px;margin:0}
+em{font:600 12px "Segoe UI",sans-serif;background:#ffffffa8;color:#626379;padding:2px 7px;border-radius:8px}
+article{background:white;border-radius:13px;border:1px solid #2323450d;box-shadow:0 2px 4px #24235209;padding:15px 18px 18px;margin-bottom:12px;cursor:pointer;overflow-wrap:anywhere}
+article:hover{box-shadow:0 4px 14px #28235d12;border-color:#d7cff8}
+.more{padding:3px;stroke-width:3;color:#858498}
+.more svg{stroke-width:3}
+.tag{font-weight:600;font-size:12px;padding:4px 10px;border-radius:7px}
+.c0{background:#eee8ff;color:#7048c9}.c1{background:#ffe8eb;color:#b74567}.c2{background:#dcf6ed;color:#197864}.c3{background:#e2efff;color:#3267b3}.c4{background:#ffefd9;color:#a35e1b}
+.title{margin-top:13px;font-size:16px;letter-spacing:-.25px;align-items:flex-start}
+.tick{border-radius:50%;padding:0;width:18px;height:18px;flex:none;border:1.6px solid #b9b9cb;margin-top:2px}
+.tick:hover{border-color:var(--purple)}
+.s2 .tick{background:#35b18a;color:white;border:0}
+.tick svg{width:14px;height:14px;stroke-width:3}
+.s2 b{text-decoration:line-through;color:#767988}
+p{line-height:1.55;color:#737389;margin:8px 0 0}
+small{margin-top:17px;gap:6px;color:#73758b;font-size:12px;font-weight:500}
+small svg{width:15px;height:15px}
+.new{width:100%;justify-content:flex-start}
+footer{text-align:center;font-size:12px;padding:25px;color:#78788b}
+#tasks.list{display:block}
+.list .lane{margin-bottom:15px}
+.list article{display:flex;align-items:center;gap:20px;padding:10px 15px}
+.list .title,.list small{margin:0}
+.list small{margin-left:auto;white-space:nowrap}
+.list article p{display:none}
+dialog{border:0;border-radius:18px;padding:25px;width:min(440px,95%);color:inherit}
+dialog::backdrop{background:#1a183e66}
+form label{display:grid;gap:6px;margin:15px 0;font-weight:600}
+form input,form select,textarea{border:1px solid #d6d6e2;border-radius:8px;padding:10px;font-weight:400;width:100%}
+#remove,.late{color:#bc3d50}
+#info button{margin:20px 0 0 auto}
+@media(max-width:1050px){.hero{background-size:75% 100%}.wrap{width:95%}#tasks{gap:10px}.lane{padding:9px}article{padding:13px}}
+@media(max-width:760px){.wrap{width:92%}header .row{flex-wrap:wrap;height:auto;padding:15px 0;gap:10px}.search{order:4;width:100%}.search input{flex:1}#help{margin-left:auto}.brand{width:122px}.hero{margin:15px 0;padding:20px;height:166px;background-size:75% 100%;background-image:linear-gradient(90deg,#eeeaff 22%,transparent 70%),url(/hills.svg);background-position:left,right}h1{font-size:33px}.progress,progress{width:190px}.progress{font-size:12px}#tasks{grid-template-columns:1fr;gap:16px}nav{margin:14px 0;gap:2px}nav button,.filter{padding:9px;font-size:13px}nav button span,.filter span{display:none}.primary{margin-left:3px}.list article{flex-wrap:wrap;gap:7px}.list .title{order:3;width:100%}}
+
+
+#invite{background:#eeeaff;color:#593bbe;padding:10px 15px;white-space:nowrap}
+#invite:hover{background:#ded6ff}
+#sharing,#viewer{width:min(480px,94%);overflow-wrap:anywhere}
+#sharing h3{margin:22px 0 6px;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+#sharing .row span{flex:1;min-width:0}
+#sharing small,.sharedTask small{margin:3px 0}
+#sharing .row{gap:4px}
+#sharing button:not(.primary),#shareStatus,#myHandle{color:var(--purple)}
+#target{min-width:0}
+.sharedTask{background:#f6f5fc;margin-top:12px;border-radius:12px;padding:12px}
+.sharedTask p{white-space:pre-wrap}
+@media(max-width:760px){#invite{margin-left:auto;padding:8px}#help{margin:0;padding:3px}header .row{gap:5px}#logout{padding:5px}.brand{width:105px}}

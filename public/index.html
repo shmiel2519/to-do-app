@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Daily Tracker</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script><script defer src="/sharing.js"></script></head>
+<body>
+<header><div class="wrap row"><img class="brand" alt="My Daily Tracker" src="/logo.svg">
+<label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search tasks" aria-label="Search tasks"></label>
+<button id="invite">Invite</button><button id="help" aria-label="Board information" data-icon="help"></button><button id="logout">Sign out</button></div></header>
+<main class="wrap">
+<section class="hero"><div id="today"></div><h1>My day</h1><div class="progress"><span id="count"></span><b id="percent"></b></div><progress max="100" value="0"></progress></section>
+<nav><button id="board" class="selected"><span data-icon="board"></span>Board</button><button id="list"><span data-icon="list"></span>List</button>
+<label class="filter"><span data-icon="filter"></span><select id="filter" aria-label="Filter by category"><option value="">Filter</option></select></label>
+<button class="primary" id="add"><span data-icon="plus"></span>Add task</button></nav>
+<div id="tasks"></div><footer id="storage"></footer>
+</main><dialog id="sharing" aria-labelledby="shareTitle">
+<div class="row"><h2 id="shareTitle">Share my board</h2><button aria-label="Close sharing" onclick="this.closest('dialog').close()">✕</button></div>
+<p>Invited people can view all current and future tasks and notes after accepting. Only you can make changes.</p>
+<form id="inviteForm"><label for="target">Username or invite ID</label>
+<div class="row"><input id="target" required maxlength="37" placeholder="Enter an existing account"><button class="primary">Invite</button></div></form>
+<p id="shareStatus" role="status"></p>
+<h3>My invitations</h3><div id="outgoing"></div>
+<h3>Shared with me</h3><div id="incoming"></div>
+<p>Others can invite you using <b id="myHandle"></b></p>
+</dialog>
+<dialog id="viewer" aria-labelledby="sharedName"><div class="row"><h2 id="sharedName"></h2><button aria-label="Close shared board" onclick="this.closest('dialog').close()">✕</button></div><div id="shared"></div></dialog>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="heading"></h2><button type="button" data-icon="close" aria-label="Close" onclick="editor.close()"></button></div>
+<label>Task title<input name="title" required maxlength="150" pattern=".*\S.*" autofocus placeholder="What needs doing?"></label>
+<label>Notes<textarea name="notes" maxlength="1600" rows="3"></textarea></label>
+<label>Category<select name="category"></select></label>
+<label>Due date<input type="date" name="due"></label>
+<label>Status<select name="stage"><option value="0">To do</option><option value="1">In progress</option><option value="2">Done</option></select></label>
+<div class="row"><button type="button" id="remove">Delete</button><button class="primary">Save task</button></div>
+</form></dialog>
+<dialog id="info"><h2>My Daily Tracker</h2><p>Drag a card between columns or open it to change its status, notes or due date. Use the circle to complete a task.</p><p id="details"></p><button class="primary" onclick="info.close()">Got it</button></dialog>
+</body></html>
+
+
+
