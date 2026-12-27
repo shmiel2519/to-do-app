@@ -1,0 +1,14 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" class="wordmark" role="img" aria-label="My Daily Tracker" viewBox="0 0 212 98">
+<title>My Daily Tracker</title>
+<defs><linearGradient id="ink" x2="1" y2=".3"><stop stop-color="#4830ac"/><stop offset="1" stop-color="#8153ee"/></linearGradient></defs>
+<g fill="none" stroke="url(#ink)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" transform="skewX(-10) translate(14 0)">
+<path d="M2 31C8 13 58 6 59 34C61 65 19 76 10 64M20 33L18 64"/>
+<path d="M93 38C88 26 64 37 66 56C68 76 94 62 94 36L94 58Q95 75 115 55L116 35M115 55C114 79 147 58 149 24C151 2 134 5 135 41C135 76 155 69 163 52M164 34V53C164 74 189 66 189 34V68C189 98 155 98 163 83C169 72 195 72 203 54"/>
+</g>
+<path fill="none" stroke="#8055ed" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" d="m118 17 5 5 12-14"/>
+<g fill="#493498" font-family="Segoe UI,Arial,sans-serif" font-weight="800">
+<text x="77" y="24" font-size="21" font-style="italic">My</text>
+<text x="48" y="90" font-size="18" letter-spacing="2">TRACKER</text>
+</g>
+<path d="M6 86Q13 82 39 83" fill="none" stroke="#8864ed" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,3 +1,6 @@
+# Local task database and journal files
+/data/tasks.sqlite*
+
 # Logs
 logs
 *.log

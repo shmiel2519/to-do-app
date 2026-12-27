@@ -1,0 +1,25 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Daily Tracker</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><div class="wrap row"><img class="brand" alt="My Daily Tracker" src="data:image/svg+xml;base64,77u/PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJ3b3JkbWFyayIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJNeSBEYWlseSBUcmFja2VyIiB2aWV3Qm94PSIwIDAgMjEyIDk4Ij4KPHRpdGxlPk15IERhaWx5IFRyYWNrZXI8L3RpdGxlPgo8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImluayIgeDI9IjEiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iIzQ4MzBhYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzgxNTNlZSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9InVybCgjaW5rKSIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiB0cmFuc2Zvcm09InNrZXdYKC0xMCkgdHJhbnNsYXRlKDE0IDApIj4KPHBhdGggZD0iTTIgMzFDOCAxMyA1OCA2IDU5IDM0QzYxIDY1IDE5IDc2IDEwIDY0TTIwIDMzTDE4IDY0Ii8+CjxwYXRoIGQ9Ik05MyAzOEM4OCAyNiA2NCAzNyA2NiA1NkM2OCA3NiA5NCA2MiA5NCAzNkw5NCA1OFE5NSA3NSAxMTUgNTVMMTE2IDM1TTExNSA1NUMxMTQgNzkgMTQ3IDU4IDE0OSAyNEMxNTEgMiAxMzQgNSAxMzUgNDFDMTM1IDc2IDE1NSA2OSAxNjMgNTJNMTY0IDM0VjUzQzE2NCA3NCAxODkgNjYgMTg5IDM0VjY4QzE4OSA5OCAxNTUgOTggMTYzIDgzQzE2OSA3MiAxOTUgNzIgMjAzIDU0Ii8+CjwvZz4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjODA1NWVkIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0ibTExOCAxNyA1IDUgMTItMTQiLz4KPGcgZmlsbD0iIzQ5MzQ5OCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLEFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI4MDAiPgo8dGV4dCB4PSI3NyIgeT0iMjQiIGZvbnQtc2l6ZT0iMjEiIGZvbnQtc3R5bGU9Iml0YWxpYyI+TXk8L3RleHQ+Cjx0ZXh0IHg9IjQ4IiB5PSI5MCIgZm9udC1zaXplPSIxOCIgbGV0dGVyLXNwYWNpbmc9IjIiPlRSQUNLRVI8L3RleHQ+CjwvZz4KPHBhdGggZD0iTTYgODZRMTMgODIgMzkgODMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzg4NjRlZCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+DQo=">
+<label class="search"><span data-icon="search"></span><input type="search" id="query" placeholder="Search tasks" aria-label="Search tasks"></label>
+<button id="help" aria-label="Board information" data-icon="help"></button><div class="avatar">ME</div></div></header>
+<main class="wrap">
+<section class="hero"><div id="today"></div><h1>My day</h1><div class="progress"><span id="count"></span><b id="percent"></b></div><progress max="100" value="0"></progress></section>
+<nav><button id="board" class="selected"><span data-icon="board"></span>Board</button><button id="list"><span data-icon="list"></span>List</button>
+<label class="filter"><span data-icon="filter"></span><select id="filter" aria-label="Filter by category"><option value="">Filter</option></select></label>
+<button class="primary" id="add"><span data-icon="plus"></span>Add task</button></nav>
+<div id="tasks"></div><footer id="storage"></footer>
+</main>
+<dialog id="editor"><form id="form">
+<div class="row"><h2 id="heading"></h2><button type="button" data-icon="close" aria-label="Close" onclick="editor.close()"></button></div>
+<label>Task title<input name="title" required maxlength="150" pattern=".*\S.*" autofocus placeholder="What needs doing?"></label>
+<label>Notes<textarea name="notes" maxlength="1600" rows="3"></textarea></label>
+<label>Category<select name="category"></select></label>
+<label>Due date<input type="date" name="due"></label>
+<label>Status<select name="stage"><option value="0">To do</option><option value="1">In progress</option><option value="2">Done</option></select></label>
+<div class="row"><button type="button" id="remove">Delete</button><button class="primary">Save task</button></div>
+</form></dialog>
+<dialog id="info"><h2>My Daily Tracker</h2><p>Drag a card between columns or open it to change its status, notes or due date. Use the circle to complete a task.</p><p id="details"></p><button class="primary" onclick="info.close()">Got it</button></dialog>
+</body></html>
+

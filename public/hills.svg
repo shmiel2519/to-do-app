@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 200" preserveAspectRatio="none">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d4ccff"/><stop offset=".68" stop-color="#ffe1cd"/></linearGradient>
+<linearGradient id="fade"><stop stop-color="#eeeaff"/><stop offset=".43" stop-color="#eeeaff" stop-opacity="0"/></linearGradient>
+<path id="pine" d="M0 0l-10 27 4-2-9 20 6-2-11 22 18-3v13h4V62l18 3L9 43l6 2-9-20 4 2Z"/>
+<g id="grove"><use href="#pine" transform="translate(4 23) scale(.72)"/><use href="#pine" x="24"/><use href="#pine" transform="translate(43 36) scale(.55)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v200H0z"/>
+<circle cx="622" cy="93" r="69" fill="#fff4d3" opacity=".32"/><circle cx="622" cy="93" r="50" fill="#fff7d9"/>
+<path fill="#fff" opacity=".62" d="M325 61q6-9 27-9 20-33 53-6 23-6 31 9l38 6ZM707 38q7-6 26-7 15-22 36-4 19-2 25 7l30 4Z"/>
+<path fill="#baa9ed" d="M0 150L200 80l82 27 93-31 69 22 63-26 105 48 113-64 42 24 70-31 63 24v127H0Z"/>
+<path fill="#9887d6" d="M0 125Q170 51 355 95T620 129Q722 74 900 94V200H0Z"/>
+<path fill="#d3b8ee" d="M0 105Q205 85 399 132T730 111Q840 80 900 108V200H0Z"/>
+<path fill="#8170c5" d="M0 134Q279 69 527 148Q628 165 756 126L900 93V200H0Z"/>
+<path fill="#ae98e7" d="M337 200Q655 114 900 137V200Z"/>
+<path fill="#ffe6c6" d="M636 142q-102 22-2 29t82 29h-84q43-13-43-22t47-36"/>
+<g fill="#594d9f"><use href="#grove" transform="translate(727 85) scale(.7)"/><use href="#grove" transform="translate(779 62) scale(.92)"/><use href="#grove" transform="translate(831 55)"/></g>
+<path fill="#6354ac" d="M0 183Q290 100 580 200H0ZM687 162Q783 109 900 110V200H800Z"/>
+<g fill="#443980"><use href="#grove" transform="translate(820 53) scale(1.6)"/><use href="#grove" transform="translate(756 104)"/><use href="#grove" transform="translate(363 114)"/><use href="#grove" transform="translate(423 145) scale(.7)"/>
+<path d="M699 200Q803 149 900 143V200ZM0 200Q200 122 524 200Z"/></g>
+<path fill="none" stroke="#65559e" stroke-width="2.3" stroke-linecap="round" d="M490 40q8-2 13 5 3-9 13-10M529 57q6-2 10 4 3-7 9-7M460 23q5-1 9 3 3-6 8-6"/>
+<path fill="url(#fade)" d="M0 0h900v200H0z"/>
+</svg>

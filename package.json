@@ -1,0 +1,17 @@
+{
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "db:setup": "node --env-file=.env.local setup.mjs",
+    "dev": "node --env-file-if-exists=.env.local --watch server.mjs",
+    "db:check": "node --env-file=.env.local db.mjs",
+    "test": "node check-board.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "name": "my-daily-tracker",
+  "private": true,
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}
