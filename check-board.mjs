@@ -1,5 +1,11 @@
 ﻿import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+// Use a throwaway database so tests never touch real boards
+const folder=mkdtempSync(join(tmpdir(),'tracker-test-'))
+process.env.TRACKER_DB=join(folder,'tasks.sqlite')
 process.env.PORT='3187'
 const {db}=await import('./db.mjs')
 const names=[0,1,2].map(()=> 'test_'+crypto.randomUUID().slice(0,20))
@@ -97,9 +103,8 @@ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=360))
 console.log('Browser checks passed')
 }finally{
  await browser.close()
- await db.query('DELETE FROM tasks WHERE user_id IN (SELECT id FROM users WHERE username=ANY($1))',[names])
- await db.query('DELETE FROM users WHERE username=ANY($1)',[names])
- await db.end()
+ db.close()
+ rmSync(folder,{recursive:true,force:true})
 }
 process.exit(0)
 

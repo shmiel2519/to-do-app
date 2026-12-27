@@ -40,8 +40,8 @@ async function init(){
   items=JSON.parse(localStorage.getItem(key))||examples()
   localStorage.setItem(key,JSON.stringify(items))
  }
- $('storage').textContent=local?'Saved in this browser':'Saved to PostgreSQL'
- $('details').textContent=local?'This board starts with example tasks. Changes stay in this browser. Connecting PostgreSQL opens a separate board.':'This board saves to PostgreSQL.'
+ $('storage').textContent=local?'Saved in this browser':'Saved to SQLite'
+ $('details').textContent=local?'This board starts with example tasks. Changes stay in this browser. Connecting a database opens a separate board.':'This board saves to a SQLite database on this computer.'
  render()
 }
 const escapeText=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
