@@ -78,3 +78,15 @@ form input,form select,textarea{border:1px solid #d6d6e2;border-radius:8px;paddi
 @media(max-width:760px){.wrap{width:92%}header .row{flex-wrap:wrap;height:auto;padding:15px 0;gap:10px}.search{order:4;width:100%}.search input{flex:1}#help{margin-left:auto}.brand{width:122px}.hero{margin:15px 0;padding:20px;height:166px;background-size:75% 100%;background-image:linear-gradient(90deg,#eeeaff 22%,transparent 70%),url(/hills.svg);background-position:left,right}h1{font-size:33px}.progress,progress{width:190px}.progress{font-size:12px}#tasks{grid-template-columns:1fr;gap:16px}nav{margin:14px 0;gap:2px}nav button,.filter{padding:9px;font-size:13px}nav button span,.filter span{display:none}.primary{margin-left:3px}.list article{flex-wrap:wrap;gap:7px}.list .title{order:3;width:100%}}
 
 
+#invite{background:#eeeaff;color:#593bbe;padding:10px 15px;white-space:nowrap}
+#invite:hover{background:#ded6ff}
+#sharing,#viewer{width:min(480px,94%);overflow-wrap:anywhere}
+#sharing h3{margin:22px 0 6px;font-size:15px;border-top:1px solid var(--line);padding-top:18px}
+#sharing .row span{flex:1;min-width:0}
+#sharing small,.sharedTask small{margin:3px 0}
+#sharing .row{gap:4px}
+#sharing button:not(.primary),#shareStatus,#myHandle{color:var(--purple)}
+#target{min-width:0}
+.sharedTask{background:#f6f5fc;margin-top:12px;border-radius:12px;padding:12px}
+.sharedTask p{white-space:pre-wrap}
+@media(max-width:760px){#invite{margin-left:auto;padding:8px}#help{margin:0;padding:3px}header .row{gap:5px}#logout{padding:5px}.brand{width:105px}}

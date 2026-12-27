@@ -122,3 +122,10 @@ for(const id of ['list','board'])$(id).onclick=()=>{
  for(const k of ['list','board'])$(k).classList.toggle('selected',id===k)
 }
 init().catch(()=>{root.textContent='Unable to open your board. Check browser storage and reload.'})
+$('logout').onclick=async()=>{
+ const r=await fetch('/logout',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'})
+ if(r.ok){new BroadcastChannel('tracker-session').postMessage('changed');location.reload()}
+}
+window.onpageshow=e=>{if(e.persisted)location.reload()}
+
+new BroadcastChannel('tracker-session').onmessage=()=>location.reload()
