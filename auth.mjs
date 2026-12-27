@@ -1,4 +1,4 @@
-﻿import {randomBytes, createHash, timingSafeEqual, scrypt} from 'node:crypto'
+﻿import {randomBytes, randomUUID, createHash, timingSafeEqual, scrypt} from 'node:crypto'
 import {promisify} from 'node:util'
 import {OAuth2Client} from 'google-auth-library'
 import {db} from './db.mjs'
@@ -13,7 +13,7 @@ export async function session(req){
   const token=req.headers.cookie?.match(/(?:^|; *)tracker=([a-f0-9]{64})(?:;|$)/)?.[1]
   if(!token)return {}
   const hash=digest(token)
-  const result=await db.query('SELECT user_id FROM sessions WHERE token_hash=$1 AND expires_at>now()',[hash])
+  const result=await db.query('SELECT user_id FROM sessions WHERE token_hash=$1 AND expires_at>unixepoch()',[hash])
   return {hash,user:result.rows[0]?.user_id}
 }
 
@@ -36,7 +36,7 @@ export async function auth(req,res,reply,body,hash){
       const ticket=await google.verifyIdToken({idToken:body.credential,audience})
       sub=ticket.getPayload().sub
     }catch{return reply(401,'Could not verify Google sign-in. Please try again.')}
-    id=(await db.query('INSERT INTO users(google_id) VALUES($1) ON CONFLICT(google_id) DO UPDATE SET google_id=EXCLUDED.google_id RETURNING id',[sub])).rows[0].id
+    id=(await db.query('INSERT INTO users(google_id,invite_code) VALUES($1,$2) ON CONFLICT(google_id) DO UPDATE SET google_id=EXCLUDED.google_id RETURNING id',[sub,randomUUID()])).rows[0].id
   }else{
     const name=String(body.username||'').trim().toLowerCase()
     const password=body.password
@@ -48,7 +48,7 @@ export async function auth(req,res,reply,body,hash){
     const [salt,stored]=(row?.password_hash||random()).split(':')
     const key=await derive(password,salt,64,{N:32768,r:8,p:3,maxmem:67108864})
     if(signup){
-      id=(await db.query('INSERT INTO users(username,password_hash) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING id',[name,salt+':'+key.toString('hex')])).rows[0]?.id
+      id=(await db.query('INSERT INTO users(username,password_hash,invite_code) VALUES($1,$2,$3) ON CONFLICT DO NOTHING RETURNING id',[name,salt+':'+key.toString('hex'),randomUUID()])).rows[0]?.id
       if(!id)return reply(409,'That username is taken. Try another.')
     }else{
       if(!stored||!timingSafeEqual(key,Buffer.from(stored,'hex')))return reply(401,'Incorrect username or password.')
@@ -56,8 +56,8 @@ export async function auth(req,res,reply,body,hash){
     }
   }
   const token=random()
-  await db.query('DELETE FROM sessions WHERE expires_at<=now() OR token_hash=$1',[hash])
-  await db.query("INSERT INTO sessions VALUES($1,$2,now()+interval '7 days')",[digest(token),id])
+  await db.query('DELETE FROM sessions WHERE expires_at<=unixepoch() OR token_hash=$1',[hash])
+  await db.query('INSERT INTO sessions VALUES($1,$2,unixepoch()+604800)',[digest(token),id])
   res.setHeader('Set-Cookie','tracker='+token+'; Max-Age=604800'+cookie)
   reply(200,true)
 }

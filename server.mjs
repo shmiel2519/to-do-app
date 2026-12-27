@@ -31,10 +31,10 @@ createServer(async (req,res)=>{
     if(req.method==='GET'){
       if(req.url==='/sharing')return await sharing(user,reply)
       if(account)return reply(405,null)
-      return reply(200,(await db.query(`SELECT id,title,category,notes,to_char(due,'YYYY-MM-DD') due,
+      return reply(200,(await db.query(`SELECT id,title,category,notes,due,
         CASE WHEN completed THEN 2 WHEN active THEN 1 ELSE 0 END stage FROM tasks WHERE user_id=$1 ORDER BY id`,[user])).rows)
     }
-    if(!db || req.method!=='POST' || req.headers['content-type']!=='application/json' ||
+    if(req.method!=='POST' || req.headers['content-type']!=='application/json' ||
       req.headers.origin!=='http://'+req.headers.host) return reply(403,null)
     let body=''
     req.setEncoding('utf8')
@@ -50,6 +50,6 @@ createServer(async (req,res)=>{
     if(!result.rowCount)return reply(404,null)
     reply(200,result.rows[0].id)
   } catch(error){ console.error(error.message); reply(500,null) }
-}).listen(port,'127.0.0.1',()=>console.log('My Daily Tracker at http://localhost:'+port,db?'PostgreSQL':'Browser storage'))
+}).listen(port,'127.0.0.1',()=>console.log('My Daily Tracker at http://localhost:'+port))
 
 
